@@ -1,0 +1,591 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y SISTEMA DE DISEÑO (IHC)
+   ========================================================================== */
+:root {
+    /* Paleta de Colores Neón Premium */
+    --bg-primary: #0B0E14;      /* Deep Space Black - Fondo principal */
+    --bg-card: #161A23;         /* Gunmetal Gray - Contenedores y tarjetas */
+    --accent-cyan: #00F0FF;     /* Cyber Cyan - Interactividad y enlaces */
+    --accent-purple: #9D4EDD;   /* Neon Purple - Ofertas y badges técnicos */
+    --text-primary: #F4F6F9;    /* Ice White - Texto de alto contraste */
+    --text-secondary: #8B949E;  /* Slate Gray - Descripciones y metadatos */
+    
+    /* Tipografías */
+    --font-headings: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Transiciones del Sistema */
+    --transition-fast: all 0.25s ease-in-out;
+    --border-radius-m: 8px;
+}
+
+/* ==========================================================================
+   2. RESETEO Y ESTILOS BASE
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Contenedor Ergonómico Centralizado */
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Imágenes Optimizadas y Flexibles */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Títulos con Estética Angular */
+h1, h2, h3 {
+    font-family: var(--font-headings);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+/* Secciones con Márgenes Generosos para Evitar Saturación Cognitiva */
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title h2 {
+    font-size: 2.25rem;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.section-title p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   3. COMPONENTES INTERACTIVOS (BOTONES Y BADGES)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-family: var(--font-headings);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: var(--border-radius-m);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    border: 2px solid transparent;
+    min-height: 44px; /* Estándar IHC para accesibilidad táctil móvil */
+}
+
+.btn-cyan {
+    background-color: var(--accent-cyan);
+    color: var(--bg-primary);
+}
+
+.btn-cyan:hover {
+    background-color: transparent;
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+}
+
+.btn-card-action {
+    background-color: rgba(141, 148, 158, 0.1);
+    color: var(--text-primary);
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 10px 0;
+}
+
+.btn-card-action:hover {
+    background-color: var(--accent-cyan);
+    color: var(--bg-primary);
+}
+
+/* Accesibilidad IHC: Enfoque visible al navegar con teclado */
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+}
+
+/* Badges y Etiquetas de Rendimiento */
+.card-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 4px 10px;
+    font-family: var(--font-headings);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.badge-sale {
+    background-color: var(--accent-purple);
+    color: var(--text-primary);
+}
+
+.tech-badges {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+}
+
+.badge-tech {
+    background-color: var(--bg-primary);
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   4. ESTRUCTURA DEL HEADER Y NAVEGACIÓN
+   ========================================================================== */
+.main-header {
+    background-color: rgba(11, 14, 20, 0.85);
+    backdrop-filter: blur(12px); /* Efecto translúcido moderno */
+    border-bottom: 1px solid rgba(139, 148, 158, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    height: 80px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.logo {
+    font-family: var(--font-headings);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-cyan);
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.main-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+}
+
+.main-nav a:hover {
+    color: var(--accent-cyan);
+}
+
+.btn-nav-cta {
+    padding: 8px 20px;
+    background-color: transparent;
+    border: 2px solid var(--accent-purple);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.btn-nav-cta:hover {
+    background-color: var(--accent-purple);
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+}
+
+/* ==========================================================================
+   5. SECCIÓN HERO (VISTA DE ENTRADA PRINCIPAL)
+   ========================================================================== */
+.hero-section {
+    padding-top: 160px; /* Margen para no quedar oculto por la barra fija */
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--text-primary) 60%, var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    margin-bottom: 36px;
+    max-width: 540px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.hero-media {
+    flex: 1;
+    position: relative;
+}
+
+.hero-media img {
+    border-radius: var(--border-radius-m);
+    filter: drop-shadow(0 0 30px rgba(0, 240, 255, 0.15));
+}
+
+/* ==========================================================================
+   6. REJILLA FLUIDA DE PRODUCTOS (CATÁLOGO RESPONSIVO INTERACTIVO)
+   ========================================================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Auto-stacking vertical nativo en móviles */
+    gap: 32px;
+}
+
+.product-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(139, 148, 158, 0.05);
+    border-radius: var(--border-radius-m);
+    padding: 24px;
+    position: relative;
+    transition: var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 240, 255, 0.2);
+    box-shadow: 0 12px 30px rgba(11, 14, 20, 0.5);
+}
+
+.product-img-wrapper {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: radial-gradient(circle, rgba(22,26,35,0.2) 0%, rgba(11,14,20,0.4) 100%);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.product-img-wrapper img {
+    max-height: 160px;
+    object-fit: contain;
+    transition: var(--transition-fast);
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.product-spec-text {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    flex-grow: 1; /* Empuja el precio al fondo uniformemente */
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.price-old {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    font-size: 0.95rem;
+}
+
+.price-current {
+    color: var(--text-primary);
+    font-family: var(--font-headings);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Resaltado para sección Pro */
+.layout-premium {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.premium-card {
+    border-left: 3px solid var(--accent-purple);
+}
+
+/* ==========================================================================
+   7. SECCIÓN SECTOR MARCAS COMERCIALES
+   ========================================================================== */
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.brand-item {
+    background-color: var(--bg-card);
+    padding: 32px;
+    border-radius: var(--border-radius-m);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    transition: var(--transition-fast);
+}
+
+.brand-item:hover {
+    border-color: rgba(157, 78, 221, 0.2);
+    background-color: rgba(22, 26, 35, 0.6);
+}
+
+.brand-item img {
+    max-height: 90px;
+}
+
+/* ==========================================================================
+   8. FORMULARIO DE CONTACTO PREMIUM ACCESIBLE
+   ========================================================================== */
+.contact-container {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+.contact-info-panel {
+    flex: 1;
+}
+
+.contact-info-panel h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    line-height: 1.15;
+}
+
+.contact-info-panel p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.contact-form-card {
+    flex: 1;
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: var(--border-radius-m);
+    border: 1px solid rgba(139, 148, 158, 0.05);
+}
+
+.form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--font-headings);
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background-color: var(--bg-primary);
+    border: 1px solid rgba(139, 148, 158, 0.2);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+}
+
+.form-group input:hover, .form-group select:hover, .form-group textarea:hover {
+    border-color: rgba(139, 148, 158, 0.4);
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent-cyan);
+    background-color: rgba(11, 14, 20, 0.8);
+}
+
+/* Estilos de validación controlados por JavaScript */
+.form-group.invalid input, .form-group.invalid select, .form-group.invalid textarea {
+    border-color: #FF4A4A;
+}
+
+.error-hint {
+    display: none; /* Escondido por defecto */
+    color: #FF4A4A;
+    font-size: 0.8rem;
+    margin-top: 6px;
+}
+
+.form-group.invalid .error-hint {
+    display: block; /* Revelado dinámicamente si hay error */
+}
+
+.btn-submit-form {
+    background-color: var(--accent-purple);
+    color: var(--text-primary);
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 0;
+}
+
+.btn-submit-form:hover {
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+    background-color: #a85ff5;
+}
+
+/* ==========================================================================
+   9. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+.main-footer {
+    background-color: #06080C;
+    padding: 40px 0;
+    border-top: 1px solid rgba(139, 148, 158, 0.05);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-accessibility-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 24px;
+    transition: var(--transition-fast);
+}
+
+.footer-accessibility-links a:hover {
+    color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES (DISPOSITIVOS MÓVILES Y TABLETS)
+   ========================================================================== */
+
+/* Ajustes para pantallas medianas (Tablets / Laptops pequeñas) */
+@media (max-width: 1024px) {
+    .hero-content h1 { font-size: 2.75rem; }
+    .contact-container { flex-direction: column; gap: 40px; }
+    .contact-info-panel { text-align: center; }
+}
+
+/* Ajustes críticos para Smartphones (Móviles) */
+@media (max-width: 768px) {
+    section { padding: 56px 0; }
+    .section-title { margin-bottom: 32px; }
+    .section-title h2 { font-size: 1.8rem; }
+    
+    /* Colapso del Header de Escritorio */
+    .main-header { height: auto; padding: 16px 0; position: absolute; }
+    .header-container { flex-direction: column; gap: 16px; }
+    .main-nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-nav-cta { display: none; } /* Ocultar el botón duplicado en navegación móvil */
+    
+    /* Ajustes mecánicos de Hero */
+    .hero-section { padding-top: 180px; }
+    .hero-container { flex-direction: column-reverse; text-align: center; gap: 32px; }
+    .hero-content h1 { font-size: 2.25rem; }
+    .hero-content p { font-size: 1rem; margin-bottom: 24px; margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; flex-direction: column; width: 100%; }
+    
+    /* Ajustes en cuadrículas e información */
+    .layout-premium { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .brands-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .brand-item { padding: 20px; }
+    
+    /* Tarjeta del Formulario */
+    .contact-form-card { padding: 24px; width: 100%; }
+    
+    /* Footer */
+    .footer-container { flex-direction: column; text-align: center; }
+    .footer-accessibility-links a { margin: 0 12px; display: inline-block; margin-top: 8px; }
+}
