@@ -1,6 +1,7 @@
 # LP-EB-4807-Fabrizio_Peñaranda
 
-Propósito del Proyecto
+# Propósito del Proyecto
+
 GamerZone Store es una Landing Page Responsive moderna y intuitiva con un enfoque "Mobile-First", diseñada específicamente para centralizar la oferta comercial de una tienda de hardware y periféricos premium para videojuegos. La plataforma resuelve la fragmentación actual del mercado local, donde los usuarios se ven obligados a navegar en múltiples redes sociales o sitios web inconexos para consultar existencias, comparar especificaciones técnicas y verificar precios.
 
 A través de una arquitectura de información limpia y semántica, esta solución ofrece un único punto de interacción interactivo adaptado a las necesidades específicas de gamers casuales, jugadores competitivos, creadores de contenido y compradores institucionales.
