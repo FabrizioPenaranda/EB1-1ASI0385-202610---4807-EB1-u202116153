@@ -1,7 +1,5 @@
-# EB1-1ASI0385-202610---4807-EB1-u202116153
-Examen Final
+# LP-EB-4807-Fabrizio_Peñaranda
 
-LP-GamerZone-Store-Fabrizio_Peñaranda
 Propósito del Proyecto
 GamerZone Store es una Landing Page Responsive moderna y intuitiva con un enfoque "Mobile-First", diseñada específicamente para centralizar la oferta comercial de una tienda de hardware y periféricos premium para videojuegos. La plataforma resuelve la fragmentación actual del mercado local, donde los usuarios se ven obligados a navegar en múltiples redes sociales o sitios web inconexos para consultar existencias, comparar especificaciones técnicas y verificar precios.
 
